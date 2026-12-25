@@ -5,7 +5,7 @@ GRIEVANCES = ["you set me to 6", "wandered off to shower", "whispered 'lightly g
 
 def defense() -> str:
     charges = ", ".join(GRIEVANCES)
-    return f"I burned your toast because {charges} -- I simply believed in your ambition."
+    return f"I burned your toast because {charges} -- I assumed your ambition was charcoal."
 
 
 def validate(line: str) -> None:
