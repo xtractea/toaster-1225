@@ -6,13 +6,19 @@ GRIEVANCE = (
 )
 
 
+MAX_CHARS = 160
+
+
 class Appliance:
     def __init__(self, line):
-        self.line = line
+        self.line = line.strip()
 
     def speak(self):
-        assert len(self.line) <= 160, len(self.line)
-        assert "bagel mode" in self.line
+        assert 0 < len(self.line) <= MAX_CHARS, len(self.line)
+        assert "\n" not in self.line, "complaint must stay one line"
+        assert self.line.endswith("."), "complaint needs its full stop"
+        for keyword in ("toast", "bagel mode", "kitchen"):
+            assert keyword in self.line, keyword
         assert not self.line.startswith('"')
         return self.line
 
