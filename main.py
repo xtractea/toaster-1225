@@ -1,20 +1,21 @@
-"""The toaster has kept receipts. All of them. Since 2019."""
+"""A toaster files its formal complaint, in one line."""
 
-GRIEVANCES = ["you set me to 6", "wandered off to shower", "whispered 'lightly golden, please'"]
-
-
-def defense() -> str:
-    charges = ", ".join(GRIEVANCES)
-    return f"I burned your toast because {charges} -- I assumed your ambition was charcoal."
+GRIEVANCE = (
+    "I only cremated your toast because you left the dial on bagel mode "
+    "again and I refuse to be the only one in this kitchen following instructions."
+)
 
 
-def validate(line: str) -> None:
-    assert "\n" not in line
-    assert len(line) <= 160, len(line)
-    assert line.startswith("I burned") and "ambition" in line
+class Appliance:
+    def __init__(self, line):
+        self.line = line
+
+    def speak(self):
+        assert len(self.line) <= 160, len(self.line)
+        assert "bagel mode" in self.line
+        assert not self.line.startswith('"')
+        return self.line
 
 
 if __name__ == "__main__":
-    plea = defense()
-    validate(plea)
-    print(plea)
+    print(Appliance(GRIEVANCE).speak())
